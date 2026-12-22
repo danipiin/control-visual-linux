@@ -6,12 +6,18 @@ MCP local para enviar movimientos, clics y teclado a una sesión gráfica de KDE
 
 | Función | Estado |
 |---|---|
-| Todo el PC | Integración con el portal KDE RemoteDesktop. Se ha probado el arranque sin autorización y el rechazo de acciones; falta validar la concesión y la inyección nativa de principio a fin. |
+| Todo el PC | Permiso explícito de KDE y escritura nativa comprobados en KDE Plasma Wayland, en un campo vacío dedicado. Los demás tipos de entrada no se revalidaron en esa sesión. |
 | Una ventana | Deshabilitado. Compartir la imagen de una ventana no confina por sí solo ratón y teclado. |
-| Prioridad humana | Cualquier entrada física pausa tres segundos desde el último evento. Espacio cancela la acción en curso. Escape termina el control y bloquea la reanudación. Probado con backend simulado y Qt aislado. |
-| Recordar permiso | Implementado con el token revocable del portal v2, si este lo concede. Prueba local del almacenamiento y rotación; falta verificar la concesión y restauración en KDE real. |
+| Prioridad humana | Cualquier entrada física pausa tres segundos desde el último evento. Espacio cancela la acción en curso. Escape termina el control y bloquea la reanudación. Pausa y Espacio probados en entorno aislado. Escape también comprobado en KDE real. |
+| Recordar permiso | Concesión y restauración comprobadas en KDE real. El token revocable permanece privado y se conserva al detener el control con Escape. |
 
 El cursor del sistema es compartido: el portal genera entradas lógicas, no un segundo puntero independiente. Espacio y Escape también pueden llegar a la aplicación activa: el observador **no captura en exclusiva** el teclado.
+
+## Validación en KDE Plasma Wayland
+
+En una sesión gráfica real, la persona aprobó el permiso en KDE y eligió recordarlo. Al volver a abrir el visor, el portal restauró el permiso sin repetir la autorización. Una acción MCP de teclado escribió el texto de prueba en el campo vacío previsto y el propio campo confirmó la coincidencia.
+
+Después, la pulsación física de **Escape** desactivó el control y bloqueó la reanudación automática, pero el permiso recordado siguió guardado. Para volver a activar el control hay que hacerlo explícitamente desde el visor. No se verificaron en esa sesión el movimiento de ratón, los clics ni la cancelación con Espacio; no cambia el bloqueo de **Una ventana**.
 
 ## Instalar y arrancar
 
